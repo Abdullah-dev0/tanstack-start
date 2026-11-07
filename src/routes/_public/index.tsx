@@ -2,7 +2,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 // 🚪 Route settings: SEO tags and the page component
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute('/_public/')({
   // 🔎 SEO for the home page
   // 📖 https://tanstack.com/start/latest/docs/framework/react/guide/seo
   head: () => ({

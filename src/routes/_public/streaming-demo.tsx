@@ -4,11 +4,11 @@
 import { noop } from '@tanstack/react-query'
 import { CatchBoundary, createFileRoute } from '@tanstack/react-router'
 import { Suspense } from 'react'
-import { Cooking, Posts, PostsError } from '../components/PostsCard'
-import { postsQuery } from '../utils/demo-posts.queries'
+import { Cooking, Posts, PostsError } from '../../components/PostsCard'
+import { postsQuery } from '../../utils/demo-posts.queries'
 
 // 🚪 THE PAGE: when you walk in, place the order right away
-export const Route = createFileRoute('/streaming-demo')({
+export const Route = createFileRoute('/_public/streaming-demo')({
   loader: ({ context }) => {
     // Don't await, don't return → the order starts on the server and the food
     // is STREAMED to the browser when ready. .catch(noop) = ignore a failure here

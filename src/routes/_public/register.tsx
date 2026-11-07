@@ -1,4 +1,4 @@
-// 🔑 /login — the log in form.
+// 🆕 /register — the create account form.
 import { useState } from 'react'
 import {
   Link,
@@ -7,38 +7,48 @@ import {
   useRouter,
 } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
-import { authClient } from '../lib/auth-client'
+import { authClient } from '../../lib/auth-client'
+import { RegisterInput } from '../../utils/schemas'
 
 // 🚪 Route settings: tab title and the page component
-export const Route = createFileRoute('/login')({
-  head: () => ({ meta: [{ title: 'Log in | My Notes' }] }),
-  component: LoginPage,
+export const Route = createFileRoute('/_public/register')({
+  head: () => ({ meta: [{ title: 'Create account | My Notes' }] }),
+  component: RegisterPage,
 })
 
 // Shared styles for the text inputs
 const input =
   'w-full rounded-lg border border-(--line) bg-(--paper) px-3.5 py-2.5 text-sm outline-none transition placeholder:text-(--faint) focus:border-(--accent) focus:ring-4 focus:ring-(--accent-soft)'
 
-// 🖼️ The login form (email + password)
-function LoginPage() {
+// 🖼️ The sign up form (name + email + password)
+function RegisterPage() {
   const router = useRouter()
   const queryClient = useQueryClient()
   const navigate = useNavigate()
 
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    // 📖 Better Auth: sign in → it checks the password and sets the cookie
-    const result = await authClient.signIn.email({ email, password })
+
+    // Instant check in the browser (same Zod rules as the server)
+    const check = RegisterInput.safeParse({ name, email, password })
+    if (!check.success) {
+      setError(check.error.issues[0].message)
+      return
+    }
+
+    // 📖 Better Auth: sign up → creates the user, hashes the password, logs in
+    const result = await authClient.signUp.email({ name, email, password })
     if (result.error) {
       setError(result.error.message ?? 'Something went wrong')
       return
     }
     queryClient.clear() // 🧹 new user → start with an empty Query cache
-    await router.invalidate() // the user changed → reload data
+    await router.invalidate()
     await navigate({ to: '/notes' })
   }
 
@@ -53,13 +63,19 @@ function LoginPage() {
             N
           </span>
           <h1 className="mt-4 font-serif text-3xl font-medium tracking-tight">
-            Log in
+            Create account
           </h1>
           <p className="mt-1 text-sm text-(--muted)">
-            Welcome back. Your notes are waiting.
+            Start writing in under a minute.
           </p>
         </div>
 
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Name"
+          className={input}
+        />
         <input
           type="email"
           value={email}
@@ -71,7 +87,7 @@ function LoginPage() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
+          placeholder="Password (8+ characters)"
           className={input}
         />
 
@@ -85,16 +101,16 @@ function LoginPage() {
           type="submit"
           className="w-full rounded-lg bg-(--accent) px-4 py-2.5 text-sm font-medium text-(--accent-ink) transition hover:opacity-90 active:scale-[0.98]"
         >
-          Log in
+          Create account
         </button>
 
         <p className="pt-2 text-center text-sm text-(--muted)">
-          No account?{' '}
+          Have an account?{' '}
           <Link
-            to="/register"
+            to="/login"
             className="font-medium text-(--accent) hover:underline"
           >
-            Create one
+            Log in
           </Link>
         </p>
       </form>

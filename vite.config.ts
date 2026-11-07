@@ -13,8 +13,14 @@ const config = defineConfig({
     // 📖 https://tanstack.com/devtools/latest/docs/production — must be the FIRST plugin
     devtools(),
     tailwindcss(),
-    // (Prerendering /about was removed: every page shows the logged-in user now.)
-    tanstackStart(),
+    tanstackStart({
+      // 📄 PRERENDER: build these pages into static HTML at BUILD time
+      prerender: {
+        enabled: true,
+        crawlLinks: false, // don't follow links — only the pages below
+        filter: ({ path }) => path === '/about',
+      },
+    }),
     viteReact(),
   ],
 })
