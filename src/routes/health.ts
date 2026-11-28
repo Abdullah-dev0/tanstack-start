@@ -34,9 +34,9 @@ async function checkDatabase() {
   try {
     await db.execute(sql`SELECT 1`)
     return { status: 'connected' }
-  } catch {
+  } catch (error) {
     // ⚠️ Docs: don't leak details — log them on the server, not in the response
-    console.error('[HEALTH] database check failed')
+    console.error('[HEALTH] database check failed:', error)
     return { status: 'error' }
   }
 }

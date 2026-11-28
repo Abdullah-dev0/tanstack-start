@@ -31,7 +31,7 @@ function NewNote() {
   const [body, setBody] = useState('')
   const [error, setError] = useState('')
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
 
     // 0. Check in the BROWSER first (instant message, no server trip).
@@ -43,14 +43,16 @@ function NewNote() {
     }
 
     setError('')
-    try {
-      // 1. Save on the server (the server checks AGAIN — never trust the browser)
-      const note = await createMutation.mutateAsync({ title, body })
-      // 2. Go to the new note
-      await navigate({ to: '/notes/$noteId', params: { noteId: note.id } })
-    } catch {
-      // the message is in createMutation.error (shown below)
-    }
+    // 1. Save on the server (the server checks AGAIN — never trust the browser).
+    //    If it fails, the message is in createMutation.error (shown below).
+    createMutation.mutate(
+      { title, body },
+      {
+        // 2. Saved → go to the new note
+        onSuccess: (note) =>
+          navigate({ to: '/notes/$noteId', params: { noteId: note.id } }),
+      },
+    )
   }
 
   return (

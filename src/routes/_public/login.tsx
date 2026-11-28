@@ -7,17 +7,15 @@ import {
   useRouter,
 } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
+import { input } from '../../components/classNames'
 import { authClient } from '../../lib/auth-client'
+import { LoginInput } from '../../utils/schemas'
 
 // 🚪 Route settings: tab title and the page component
 export const Route = createFileRoute('/_public/login')({
   head: () => ({ meta: [{ title: 'Log in | My Notes' }] }),
   component: LoginPage,
 })
-
-// Shared styles for the text inputs
-const input =
-  'w-full rounded-lg border border-(--line) bg-(--paper) px-3.5 py-2.5 text-sm outline-none transition placeholder:text-(--faint) focus:border-(--accent) focus:ring-4 focus:ring-(--accent-soft)'
 
 // 🖼️ The login form (email + password)
 function LoginPage() {
@@ -31,6 +29,14 @@ function LoginPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+
+    // Instant check in the browser, before asking the server
+    const check = LoginInput.safeParse({ email, password })
+    if (!check.success) {
+      setError(check.error.issues[0].message)
+      return
+    }
+
     // 📖 Better Auth: sign in → it checks the password and sets the cookie
     const result = await authClient.signIn.email({ email, password })
     if (result.error) {

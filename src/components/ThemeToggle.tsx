@@ -3,12 +3,8 @@ import { useEffect, useState } from 'react'
 
 type ThemeMode = 'light' | 'dark' | 'auto'
 
-// Read the saved theme from localStorage ('auto' if none, or on the server)
+// Read the saved theme from localStorage ('auto' if none). Browser only.
 function getInitialMode(): ThemeMode {
-  if (typeof window === 'undefined') {
-    return 'auto'
-  }
-
   const stored = window.localStorage.getItem('theme')
   if (stored === 'light' || stored === 'dark' || stored === 'auto') {
     return stored

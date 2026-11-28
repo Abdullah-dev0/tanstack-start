@@ -9,7 +9,7 @@ export const Route = createFileRoute('/robots.txt')({
     handlers: {
       GET: async ({ request }) => {
         // ⚠️ My tweak: docs hardcode https://myapp.com — we use the current
-        // domain, so it is right locally AND on workers.dev / your own domain.
+        // domain, so it is right locally AND on your own domain.
         const origin = new URL(request.url).origin
 
         const robots = `User-agent: *

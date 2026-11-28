@@ -8,6 +8,7 @@ import {
   useNavigate,
   useRouter,
 } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { deleteNote, getNoteStats } from '../../utils/notes.functions'
 import { noteQuery, notesQuery } from '../../utils/notes.queries'
@@ -82,8 +83,8 @@ function NoteDetail() {
 
   if (!note) return null // deleted while on this page
 
-  function handleDelete() {
-    if (!note) return
+  // An arrow function here keeps TypeScript's "note exists" knowledge from above
+  const handleDelete = () => {
     deleteMutation.mutate(note.id) // starts the optimistic update
     void navigate({ to: '/notes' }) // go back — the note is already gone from the list
   }
@@ -151,7 +152,7 @@ function NoteNotFound() {
 }
 
 // 💥 Error screen
-function NoteError({ error }: { error: unknown }) {
+function NoteError({ error }: ErrorComponentProps) {
   const router = useRouter()
   return (
     <div className={card}>

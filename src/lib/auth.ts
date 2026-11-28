@@ -18,14 +18,14 @@ export const auth = betterAuth({
   // Store users & sessions in OUR Postgres, through Drizzle
   database: drizzleAdapter(db, {
     provider: 'pg',
-    schema: authSchema, // user, session, account, verification
+    schema: authSchema, // user, session, account, verification, rateLimit
   }),
   // Turn on email + password login
   emailAndPassword: {
     enabled: true,
   },
   // ⚡ COOKIE CACHE: keep a short-lived, signed copy of the session in a cookie,
-  //    so checking "who is logged in?" (root beforeLoad, every click) skips the database.
+  //    so checking "who is logged in?" (the /notes beforeLoad) skips the database.
   //    ⚠️ Trade-off (docs): a revoked session can stay active on other devices
   //    until maxAge runs out.
   // 📖 https://www.better-auth.com/docs/concepts/session-management

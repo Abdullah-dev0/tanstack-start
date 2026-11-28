@@ -13,6 +13,3 @@ export const notes = pgTable('notes', {
   body: text('body').notNull().default(''),
   createdAt: timestamp('created_at').notNull().defaultNow(),
 })
-
-// The TypeScript type of one row — Drizzle makes it from the table above
-export type Note = typeof notes.$inferSelect

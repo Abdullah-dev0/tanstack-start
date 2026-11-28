@@ -11,8 +11,8 @@ const ServerEnv = z.object({
   BETTER_AUTH_URL: z.url('BETTER_AUTH_URL must be a valid URL'),
 })
 
-// Read the secrets. Call this INSIDE a handler, not at the top of a file.
-// If .env is missing something, it fails with a clear message.
+// Read the secrets (server only). The db and auth files call this when they load,
+// so if .env is missing something, it fails early with a clear message.
 export function serverEnv() {
   return ServerEnv.parse(process.env)
 }

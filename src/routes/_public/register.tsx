@@ -7,6 +7,7 @@ import {
   useRouter,
 } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
+import { input } from '../../components/classNames'
 import { authClient } from '../../lib/auth-client'
 import { RegisterInput } from '../../utils/schemas'
 
@@ -15,10 +16,6 @@ export const Route = createFileRoute('/_public/register')({
   head: () => ({ meta: [{ title: 'Create account | My Notes' }] }),
   component: RegisterPage,
 })
-
-// Shared styles for the text inputs
-const input =
-  'w-full rounded-lg border border-(--line) bg-(--paper) px-3.5 py-2.5 text-sm outline-none transition placeholder:text-(--faint) focus:border-(--accent) focus:ring-4 focus:ring-(--accent-soft)'
 
 // 🖼️ The sign up form (name + email + password)
 function RegisterPage() {

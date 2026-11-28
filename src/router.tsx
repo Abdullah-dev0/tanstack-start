@@ -7,6 +7,7 @@ import {
 } from '@tanstack/react-router'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import { routeTree } from './routeTree.gen'
+import { postsQuery } from './utils/demo-posts.queries'
 
 export function getRouter() {
   // 📦 TanStack Query's cache. Created INSIDE getRouter → a new one per request
@@ -29,7 +30,7 @@ export function getRouter() {
   //    Remove when the fix ships (PR #12511).
   // 📖 https://github.com/TanStack/query/issues/12529
   // 📖 https://tanstack.com/query/latest/docs/reference/QueryClient (setQueryDefaults)
-  queryClient.setQueryDefaults(['demo-posts'], { retry: false })
+  queryClient.setQueryDefaults(postsQuery.queryKey, { retry: false })
 
   const router = createTanStackRouter({
     routeTree,
@@ -42,7 +43,7 @@ export function getRouter() {
     defaultPreloadStaleTime: 0,
     // 💥 Shown when an error bubbles up from a route WITHOUT its own errorComponent
     // 📖 https://tanstack.com/start/latest/docs/framework/react/guide/error-boundaries
-    defaultErrorComponent: ({ error }) => <ErrorComponent error={error} />,
+    defaultErrorComponent: ErrorComponent,
     defaultNotFoundComponent: () => {
       return (
         <div>

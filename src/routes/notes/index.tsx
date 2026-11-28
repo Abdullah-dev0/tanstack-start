@@ -81,7 +81,7 @@ function NotesIndex() {
                   </p>
                 </div>
                 <time className="shrink-0 pt-0.5 text-xs text-(--faint)">
-                  {new Date(note.createdAt).toLocaleDateString(undefined, {
+                  {note.createdAt.toLocaleDateString(undefined, {
                     month: 'short',
                     day: 'numeric',
                   })}
