@@ -7,14 +7,14 @@ import { auth } from './auth'
 import { hideDbErrors } from './errors'
 
 // Who is logged in? → the session (with .user), or null
-export const getSession = createServerFn({ method: 'GET' })
-  .middleware([hideDbErrors])
-  .handler(async () => {
+export const getSession = createServerFn({ method: 'GET' }).handler(
+  async () => {
     const headers = getRequestHeaders()
     const session = await auth.api.getSession({ headers })
 
     return session
-  })
+  },
+)
 
 // 🔐 MIDDLEWARE: attach to every server function with private data.
 // It checks the session and hands the user to the handler as context.user
