@@ -350,6 +350,24 @@ Router cache = each page keeps its own notebook. **Query** = one central cache s
 
 ---
 
+### Lesson 19 — `select` & structural sharing (Router 1.171, from the fresh docs)
+
+React re-renders a component when a hook gives back a **different reference** (`===`). The router makes a **new** route context object on every navigation, so `Route.useRouteContext()` without `select` re-renders every time.
+
+| Tool | What it does | When |
+| --- | --- | --- |
+| `select: (ctx) => ctx.user.email` | Read only one piece | Strings/numbers are compared by value → same email = no re-render |
+| `structuralSharing: true` | Deep-compares old vs new; if equal, gives back the **old** object | When `select` returns an object or array |
+| `defaultStructuralSharing: true` | Turns it on for all hooks (in `createRouter`) | Off by default (may change in v2) |
+
+- ⚠️ Only works with **plain data**. `Date`, `Map`, functions, class instances (like `QueryClient`) are only compared by reference. TypeScript **blocks** `structuralSharing: true` when `select` returns things with methods. Tested in my app: `select: (ctx) => ctx.user` + `structuralSharing: true` → error, because `user.createdAt` is a `Date`.
+- My change: `notes/route.tsx` layout now reads `Route.useRouteContext({ select: (ctx) => ctx.user.email })` instead of the whole context.
+- Same option exists on `useSearch`, `useParams`, `useLoaderData`, `useMatch`, `useRouterState`, …
+
+📖 [Render Optimizations](https://tanstack.com/router/latest/docs/framework/react/guide/render-optimizations) · [useRouteContext](https://tanstack.com/router/latest/docs/framework/react/api/router/useRouteContextHook)
+
+---
+
 ## ⏳ What I have NOT learned yet — production track 🏭
 
 | # | Lesson | What |

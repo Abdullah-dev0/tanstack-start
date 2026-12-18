@@ -37,11 +37,19 @@ export const Route = createFileRoute('/notes')({
 
 // 🖼️ App navbar (email, log out) + title bar (new note) + the child page in <Outlet />
 function NotesLayout() {
-  const { user } = Route.useRouteContext()
+  // 🎯 Read ONLY the email, not the whole context.
+  //    beforeLoad runs on every /notes navigation and makes a NEW context object,
+  //    so reading the whole context re-renders this layout every time.
+  //    A string is compared by value (===), so the same email = no re-render.
+  //    (Selecting the whole `user` with structuralSharing: true would not work:
+  //    it has Dates (createdAt), and TypeScript blocks that.)
+  // 📖 https://tanstack.com/router/latest/docs/framework/react/guide/render-optimizations
+  // 📖 https://tanstack.com/router/latest/docs/framework/react/api/router/useRouteContextHook
+  const email = Route.useRouteContext({ select: (ctx) => ctx.user.email })
 
   return (
     <>
-      <AppHeader email={user.email} />
+      <AppHeader email={email} />
       <main className="mx-auto max-w-5xl px-6 pt-12 sm:pt-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-(--line) pb-6">
           <h1 className="font-serif text-4xl font-medium tracking-tight">
